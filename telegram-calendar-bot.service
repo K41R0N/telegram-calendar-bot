@@ -1,0 +1,18 @@
+[Unit]
+Description=Telegram Calendar Bot
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/telegram-calendar-bot
+Environment="TELEGRAM_BOT_TOKEN=YOUR_BOT_TOKEN_HERE"
+ExecStart=/usr/bin/python3 /home/ubuntu/telegram-calendar-bot/bot.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
